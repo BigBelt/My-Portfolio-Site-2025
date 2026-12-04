@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daniel R </title>
+  <title>Daniel Reynolds</title>
 
   <link rel="stylesheet" href="styles.css">
 
@@ -14,42 +14,70 @@
 
 </head>
 <body>
-  <div class="outer-container">
-    <section class="main-content">
-
-      <div class="text-content">
+  <main>
+      <header class="intro">
         <h1>Daniel Reynolds</h1>
 
-        <blockquote>
           <p>
-            I'm a Computer Science student at 
-            <a href="https://www.wpi.edu/">Worcester Polytechnic Institute</a> 
-            with a focus in Cyber Security. During my time at WPI, I've 
-            <a href="https://goathacks-2025.devpost.com/">organized Hackathons</a>, 
-            joined a fraternity, and learned not only the "how", but the "why" of things.
+            I'm a Computer Science student at
+            <a href="https://www.wpi.edu/">Worcester Polytechnic Institute</a>.
+            My main interests lie in cybersecurity.
           </p>
-        </blockquote>
+      </header>
 
-        <h1>Research</h1>
+        <div class="portfolio-sections" role="group" aria-label="Portfolio sections">
+          <input type="radio" name="section" id="show-research" aria-controls="research" checked>
+          <label for="show-research">Research</label>
+          <input type="radio" name="section" id="show-interests" aria-controls="interests">
+          <label for="show-interests">Interests</label>
 
-        <blockquote>
-          <p>
-            Within Cyber Security, I am really interested in Binary Reverse Engineering, specifically
-            learning more about function matching approaches, and possibilities for their improvement.
-          </p>
-          <p>
-            I am interested in, and actively looking for, opportunities for Research!
-          </p>
-        </blockquote>
+          <section id="research">
+            <h2>Research experience</h2>
+            <p>I enjoy research, especially in reverse engineering, and I’m always looking for new opportunities to explore the field and its questions with others.</p>
+            <div class="lab-row">
+              <h3>WPI Cake Lab</h3>
+              <span>May 2025–present</span>
+            </div>
+            <p class="role">Undergraduate Systems Security Researcher<br>
+              Advisor: Dr. Robert J. Walls</p>
 
-        <section class="quote">
+            <h4>RevDecode for Ghidra</h4>
+            <p>I turned a binary function-matching prototype into a Ghidra plugin and extended it to compare functions across architectures. I built datasets and evaluation tools, benchmarked the plugin against Ghidra’s existing matchers, and evaluated it during capture-the-flag exercises.</p>
+            <p>I presented this work at two WPI STAR research symposia and advised another undergraduate who extended the plugin for a Major Qualifying Project.</p>
+            <p><strong>Related paper:</strong> “REVDECODE: Enhancing binary function matching with context-aware graph representations and relevance decoding” (USENIX Security 2025). I contributed to artifact packaging, reproducibility, and the later Ghidra implementation; I was not an author of the paper.</p>
+
+            <h4>Stability-Guided Binary Function Retrieval</h4>
+            <p>For my Major Qualifying Project, I’m studying which features of a compiled function survive changes in compiler, architecture, optimization level, or source version. I use estimates of feature stability to narrow the search for matching functions.</p>
+            <p>In a preliminary evaluation of about 370,000 features from 44,000 functions, my filter retained every relevant match for a larger share of queries. I’m testing other ways to hash features and group candidates to narrow the search without losing matches.</p>
+  
+            <h4>Agentic Reverse Engineering</h4>
+            <p>Another primary research thrust for me involves evaluating Agentic Reverse Engineering, specifically using tools such as REA (Reverse Engineer Anything)</p>
+            <p>With so much press regarding Agentic Reverse Engineering, little is known at the specific efficacy of these new tools, and where the "secret sauce" truly lies!</p>
+            <p>Therefore, I intend to study these tools, alongside the models driving them.  </p>
+            <div class="lab-row">
+              <h3>Air Force Research Laboratory</h3>
+              <span>May–August 2026</span>
+            </div>
+            <p class="role">ACE Program Intern · Rome, NY</p>
+            <p>I developed Model Context Protocol (MCP) servers for use with AI models as part of a research project.</p>
+            <p>I cannot provide further information.</p>
+          </section>
+
+          <section id="interests">
+            <h2>Interests</h2>
+            <p>I’m interested in binary reverse engineering, especially function matching: how can we recognize the same function when it’s compiled for a different architecture or with different optimizations?</p>
+            <p> I'm also interested in learning more about agentic workflows, specifically, how they can be used for tasks such as binary reverse engineering.</p>
+
+            <p>Outside of research, I am interested in the developement of others into successful (and fulfilled) researchers, and building a welcoming cybersecruity community on campus.  </p>
+            <p>Through WPI’s Cybersecurity Club, I help run weekend capture-the-flag competitions and workshops on open-source intelligence (OSINT), reverse engineering, and web security.</p>
+          </section>
+        </div>
+
+        <footer class="quote">
           <a href="https://youtu.be/UF8uR6Z6KLc?t=497">
             "The only way to do good work is to love what you do" - Steve Jobs
           </a>
-        </section>
-      </div>
-
-    </section>
-  </div>
+        </footer>
+  </main>
 </body>
 </html>

@@ -1,83 +1,81 @@
-body {
-    font-family: 'IBM Plex Mono', sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f3f3f3;
-    color: #333;
-  }
-  
-  .ibm-plex-mono-regular {
-    font-family: "IBM Plex Mono", serif;
-    font-weight: 400;
-    font-style: normal;
-  }
-  
-  .ibm-plex-mono-regular-italic {
-    font-family: "IBM Plex Mono", serif;
-    font-weight: 400;
-    font-style: italic;
-  }
-
-  .outer-container {
-    width: 60%;
-    margin: 20px auto;
-    background: #fff;
-    border: 1px solid #ccc;
-    padding: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-
-  .content {
-    display: flex;
-    margin-top: 20px;
-  }
-  
-  .main-content {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 20px;
-    max-width: 900px;
-    margin: auto;
-    padding: 20px;
+:root {
+  --ink: #22231f;
+  --muted: #565850;
+  --rule: #b8bab1;
+  background: #fafaf6;
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', monospace;
+  line-height: 1.65;
 }
 
-  
-  .main-content h1 {
-    margin-top: 0;
-    font-family: Doto;
-  }
+body { margin: 0; }
 
-  .main-content p1 {
-    font-family: Doto;
-  }
-  
-  .quote {
-    font-style: italic;
-    color: #666;
-    text-align : center;
-  }
-  
+main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 7vw, 6rem) clamp(1.25rem, 5vw, 3.5rem);
+}
 
-.image-container {
-  flex: 1;
+p { max-width: 70ch; }
+a { color: inherit; text-underline-offset: .2em; }
+
+h1, h2, h3, h4, strong, .portfolio-sections > label {
+  font-family: 'Doto', monospace;
+  font-weight: 700;
+}
+
+h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2.5rem, 7vw, 5rem); }
+h2 { font-size: clamp(1.85rem, 4vw, 2.6rem); }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; margin-top: 2rem; }
+
+.intro { border-bottom: 1px solid var(--ink); padding-bottom: 1.5rem; }
+.intro p { margin-bottom: 0; }
+
+.portfolio-sections > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.portfolio-sections > label {
+  display: inline-block;
+  margin-right: 1.25rem;
+  padding: .75rem 0 .5rem;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.portfolio-sections > input:checked + label {
+  color: var(--ink);
+  border-bottom-color: currentColor;
+}
+
+.portfolio-sections > input:focus-visible + label,
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+#show-interests:checked ~ #research,
+#show-research:checked ~ #interests { display: none; }
+
+.portfolio-sections > section { margin-top: 2.5rem; }
+.lab-row {
   display: flex;
-  justify-content: flex-end;
-  align-items: center;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
 }
 
-.profile-image {
-  max-width: 200px;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
+.lab-row span, .role, .quote { color: var(--muted); font-size: .875rem; }
+.role { margin-top: .4rem; }
+.quote { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
 
-.text-content {
-  flex: 2;
-  min-width: 0;
-}
-
-.image-container {
-  flex: 0 0 auto;
+@media (max-width: 600px) {
+  .lab-row { flex-direction: column; gap: .35rem; }
 }
